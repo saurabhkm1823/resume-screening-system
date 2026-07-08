@@ -1,0 +1,11 @@
+{
+  "title": "Backend Engineer",
+  "company": "Acme Technologies",
+  "description": "We are seeking a skilled Backend Engineer to design and build scalable REST APIs using Python and FastAPI. You will work closely with our data and frontend teams to deliver high-performance microservices, own database schema design in PostgreSQL, and help maintain our CI/CD pipelines. Strong understanding of software architecture and containerization with Docker is essential.",
+  "required_skills": ["python", "fastapi", "postgresql", "docker", "rest api"],
+  "preferred_skills": ["aws", "kubernetes", "git"],
+  "min_experience_years": "3",
+  "required_education": "Bachelor's degree in Computer Science or related field",
+  "location": "Remote",
+  "employment_type": "Full-time"
+}

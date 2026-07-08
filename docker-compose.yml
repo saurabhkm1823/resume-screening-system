@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: resume_screening_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-resume_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-resume_pass_123}
+      POSTGRES_DB: ${POSTGRES_DB:-resume_screening_db}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-resume_admin} -d ${POSTGRES_DB:-resume_screening_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - resume_screening_net
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resume_screening_api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    networks:
+      - resume_screening_net
+
+volumes:
+  postgres_data:
+
+networks:
+  resume_screening_net:
+    driver: bridge

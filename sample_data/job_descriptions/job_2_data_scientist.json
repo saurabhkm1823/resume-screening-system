@@ -1,0 +1,11 @@
+{
+  "title": "Data Scientist",
+  "company": "Insight Analytics Inc",
+  "description": "Insight Analytics is hiring a Data Scientist to build predictive models and NLP pipelines that power our customer insights platform. The ideal candidate has strong experience with Python, machine learning frameworks such as TensorFlow or PyTorch, and a solid statistical foundation. You'll collaborate with engineering to deploy models into production and communicate findings to stakeholders.",
+  "required_skills": ["python", "machine learning", "pandas", "sql"],
+  "preferred_skills": ["deep learning", "tensorflow", "pytorch", "natural language processing"],
+  "min_experience_years": "2",
+  "required_education": "Master's degree in Data Science, Statistics, or related field",
+  "location": "San Francisco, CA (Hybrid)",
+  "employment_type": "Full-time"
+}

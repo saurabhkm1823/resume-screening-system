@@ -1,0 +1,11 @@
+{
+  "title": "Frontend Developer",
+  "company": "PixelWorks Studio",
+  "description": "We're looking for a Frontend Developer passionate about building delightful, accessible user interfaces. You'll work with React, TypeScript, and modern tooling to craft component libraries and polished product experiences alongside our design team.",
+  "required_skills": ["javascript", "react", "html", "css"],
+  "preferred_skills": ["typescript", "next.js", "tailwind css", "redux"],
+  "min_experience_years": "1",
+  "required_education": "Bachelor's degree preferred but not required",
+  "location": "Remote",
+  "employment_type": "Full-time"
+}

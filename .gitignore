@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+uploads/*
+!uploads/.gitkeep
+logs/*
+!logs/.gitkeep
+faiss_index*
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+.DS_Store

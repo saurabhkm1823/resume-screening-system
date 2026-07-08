@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "AI Resume Screening System",
+    "description": "Postman collection for the AI-Powered Resume Screening & Candidate Ranking System API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1" },
+    { "key": "job_id", "value": "" },
+    { "key": "candidate_id", "value": "" },
+    { "key": "resume_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Root",
+          "request": { "method": "GET", "url": "http://localhost:8000/" }
+        },
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "http://localhost:8000/health" }
+        }
+      ]
+    },
+    {
+      "name": "Resumes",
+      "item": [
+        {
+          "name": "Upload Resume",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/resumes/upload",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "sample_data/resumes/resume_1_priya_sharma.pdf" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bulk Upload Resumes",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/resumes/upload/bulk",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "files", "type": "file", "src": "sample_data/resumes/resume_1_priya_sharma.pdf" },
+                { "key": "files", "type": "file", "src": "sample_data/resumes/resume_2_michael_chen.pdf" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Resumes",
+          "request": { "method": "GET", "url": "{{base_url}}/resumes?skip=0&limit=50" }
+        },
+        {
+          "name": "Get Resume by ID",
+          "request": { "method": "GET", "url": "{{base_url}}/resumes/{{resume_id}}" }
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "Create Job",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/jobs",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Backend Engineer\",\n  \"company\": \"Acme Technologies\",\n  \"description\": \"We are seeking a skilled Backend Engineer proficient in Python and FastAPI to design scalable REST APIs.\",\n  \"required_skills\": [\"python\", \"fastapi\", \"postgresql\", \"docker\"],\n  \"preferred_skills\": [\"aws\", \"kubernetes\"],\n  \"min_experience_years\": \"3\",\n  \"required_education\": \"Bachelor's degree in Computer Science\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Jobs",
+          "request": { "method": "GET", "url": "{{base_url}}/jobs?skip=0&limit=50" }
+        },
+        {
+          "name": "Get Job by ID",
+          "request": { "method": "GET", "url": "{{base_url}}/jobs/{{job_id}}" }
+        },
+        {
+          "name": "Update Job",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/jobs/{{job_id}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Senior Backend Engineer\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Job",
+          "request": { "method": "DELETE", "url": "{{base_url}}/jobs/{{job_id}}" }
+        }
+      ]
+    },
+    {
+      "name": "Matching & Ranking",
+      "item": [
+        {
+          "name": "Get Rankings for Job",
+          "request": { "method": "GET", "url": "{{base_url}}/matching/jobs/{{job_id}}/rankings" }
+        },
+        {
+          "name": "Get Rankings with Filters",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/matching/jobs/{{job_id}}/rankings?skills=python&min_experience_years=2&min_score=50"
+          }
+        },
+        {
+          "name": "Semantic Search",
+          "request": { "method": "GET", "url": "{{base_url}}/matching/jobs/{{job_id}}/semantic-search?top_k=10" }
+        },
+        {
+          "name": "Shortlist Candidates",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/matching/shortlist",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"job_id\": \"{{job_id}}\",\n  \"candidate_ids\": [\"{{candidate_id}}\"],\n  \"send_email\": true\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Export",
+      "item": [
+        {
+          "name": "Export CSV",
+          "request": { "method": "GET", "url": "{{base_url}}/export/jobs/{{job_id}}/csv" }
+        },
+        {
+          "name": "Export Excel",
+          "request": { "method": "GET", "url": "{{base_url}}/export/jobs/{{job_id}}/excel" }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Resume Analytics",
+          "request": { "method": "GET", "url": "{{base_url}}/analytics/resumes" }
+        },
+        {
+          "name": "Candidate Insights",
+          "request": { "method": "GET", "url": "{{base_url}}/analytics/candidates/{{candidate_id}}/insights" }
+        }
+      ]
+    },
+    {
+      "name": "Interview Questions",
+      "item": [
+        {
+          "name": "Generate Interview Questions",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/interview/candidates/{{candidate_id}}/questions?num_questions=10&job_id={{job_id}}"
+          }
+        }
+      ]
+    }
+  ]
+}

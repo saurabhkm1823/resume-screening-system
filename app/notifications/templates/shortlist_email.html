@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>You've been shortlisted!</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f6f8; padding: 24px; margin:0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px; margin:0 auto; background:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,0.08);">
+    <tr>
+      <td style="background:#1a73e8; padding:24px; text-align:center;">
+        <h1 style="color:#ffffff; margin:0; font-size:22px;">Congratulations, {{ candidate_name }}!</h1>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:24px;">
+        <p style="font-size:15px; color:#333333; line-height:1.6;">
+          We are pleased to inform you that your profile has been <strong>shortlisted</strong>
+          for the position of <strong>{{ job_title }}</strong> at <strong>{{ company_name }}</strong>.
+        </p>
+        <p style="font-size:15px; color:#333333; line-height:1.6;">
+          Your resume matched <strong>{{ match_score }}%</strong> of the role's requirements,
+          including these key skills:
+        </p>
+        <ul style="font-size:14px; color:#333333; line-height:1.8;">
+          {% for skill in matched_skills %}
+          <li>{{ skill }}</li>
+          {% endfor %}
+        </ul>
+        <p style="font-size:15px; color:#333333; line-height:1.6;">
+          Our recruiting team will be in touch shortly with the next steps in the interview process.
+        </p>
+        <p style="font-size:15px; color:#333333;">Best regards,<br/>{{ company_name }} Recruiting Team</p>
+      </td>
+    </tr>
+    <tr>
+      <td style="background:#f1f3f4; padding:16px; text-align:center;">
+        <p style="font-size:12px; color:#888888; margin:0;">
+          This is an automated message from the AI-Powered Resume Screening System.
+        </p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

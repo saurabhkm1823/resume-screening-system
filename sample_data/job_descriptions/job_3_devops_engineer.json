@@ -1,0 +1,11 @@
+{
+  "title": "DevOps Engineer",
+  "company": "CloudScale Systems",
+  "description": "CloudScale Systems is looking for a DevOps Engineer to own our CI/CD pipelines and cloud infrastructure automation. You will manage Kubernetes clusters on AWS, write infrastructure-as-code with Terraform, and improve deployment reliability across our microservices platform.",
+  "required_skills": ["docker", "kubernetes", "aws", "terraform", "ci/cd"],
+  "preferred_skills": ["jenkins", "ansible", "python"],
+  "min_experience_years": "2",
+  "required_education": "Bachelor's degree in Computer Science, IT, or related field",
+  "location": "Austin, TX",
+  "employment_type": "Full-time"
+}
